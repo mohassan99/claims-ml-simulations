@@ -1,0 +1,7 @@
+claims 52,042  members 4,000  overpaid rate 10.5%
+
+                             random split by claim         split by member
+test members also in train                    100%                      0%
+Logistic regression                          0.586                   0.580
+Random forest                                0.712                   0.522
+Boosted trees                                0.734                   0.553

@@ -1,0 +1,19 @@
+claims 100,000  overpaid rate 1.60%  test claims 40,000  test overpaid 639
+Platt fit: slope 0.876, intercept -4.035
+
+AUC  plain 0.841   weighted 0.841
+Mean predicted chance  plain 1.6%  weighted 31.7%  recalibrated 1.6%  actual 1.6%
+Brier score  plain 0.0147  weighted 0.1576  recalibrated 0.0147
+
+Reliability by rank of the weighted score (test claims)
+group           claims  weighted says  recalibrated   actual
+top 2%             800          92.9%         16.3%    18.8%
+2% to 5%         1,200          84.8%          7.5%     8.7%
+5% to 10%        2,000          75.9%          4.7%     4.2%
+10% to 30%       8,000          55.9%          2.2%     2.1%
+bottom 70%      28,000          17.6%          0.5%     0.5%
+
+Cutoff 5% = review $50 / recovery $1,000
+  weighted, uncorrected   flagged 35,224  caught  638  net $-1,123,200
+  weighted, recalibrated  flagged  2,636  caught  284  net $   152,200
+  plain, unweighted       flagged  2,811  caught  290  net $   149,450
