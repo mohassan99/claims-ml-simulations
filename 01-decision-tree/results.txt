@@ -1,0 +1,45 @@
+claims 60,000  overpaid rate 2.9%  test claims 24,000  test overpaid 700
+
+Logistic regression  test AUC 0.764
+
+Depth limit (min_samples_leaf=200 unless noted)
+  depth    2  train AUC 0.741  test AUC 0.735
+  depth    3  train AUC 0.767  test AUC 0.758
+  depth    4  train AUC 0.787  test AUC 0.764
+  depth    6  train AUC 0.808  test AUC 0.754
+  depth None  train AUC 1.000  test AUC 0.575  (no limit, leaf size 1)
+
+Depth-3 tree rules:
+|--- same_day_repeat <= 0.50
+|   |--- billed_z <= 0.34
+|   |   |--- out_of_network <= 0.50
+|   |   |   |--- weights: [16229.00, 171.00] class: 0
+|   |   |--- out_of_network >  0.50
+|   |   |   |--- weights: [3960.00, 96.00] class: 0
+|   |--- billed_z >  0.34
+|   |   |--- out_of_network <= 0.50
+|   |   |   |--- weights: [9448.00, 236.00] class: 0
+|   |   |--- out_of_network >  0.50
+|   |   |   |--- weights: [2202.00, 136.00] class: 0
+|--- same_day_repeat >  0.50
+|   |--- billed_z <= 0.50
+|   |   |--- out_of_network <= 0.50
+|   |   |   |--- weights: [1952.00, 16.00] class: 0
+|   |   |--- out_of_network >  0.50
+|   |   |   |--- weights: [459.00, 12.00] class: 0
+|   |--- billed_z >  0.50
+|   |   |--- out_of_network <= 0.50
+|   |   |   |--- weights: [594.00, 270.00] class: 0
+|   |   |--- out_of_network >  0.50
+|   |   |   |--- weights: [107.00, 112.00] class: 1
+
+Leaves on the test claims (sorted by overpaid rate):
+  leaf 14:    138 claims  54.3% overpaid  10.7% of all overpaid
+  leaf 13:    563 claims  35.2% overpaid  28.3% of all overpaid
+  leaf  7:  1,584 claims   4.8% overpaid  10.9% of all overpaid
+  leaf 11:    347 claims   2.6% overpaid   1.3% of all overpaid
+  top two leaves: 2.9% of claims, 39.0% of overpaid claims; everything else 1.8% overpaid
+
+Stability: depth-3 tree refit on 50 random samples of 3,000 training claims
+  test AUC min 0.655  max 0.757
+  first split: {'billed_z': 8, 'same_day_repeat': 42}
