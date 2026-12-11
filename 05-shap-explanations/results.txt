@@ -1,0 +1,21 @@
+claims 40,000  overpaid rate 1.3%  test AUC 0.797
+
+Average size of each input's contribution (mean |SHAP|, log-odds):
+  units                   0.531
+  provider_past_rate      0.366
+  days_since_last_visit   0.136
+  billed_amount           0.132
+  modifier_25             0.130
+  weekend                 0.042
+
+One flagged claim: score 41.6%  (average claim 0.7%)  actually overpaid: True
+  units                           12   +2.89
+  provider_past_rate           15.1%   +1.22
+  billed_amount                 $668   +0.53
+  days_since_last_visit         26.6   -0.08
+  weekend                          0   +0.06
+  modifier_25                      0   -0.01
+  check: base -4.94 + contributions +4.60 = -0.34 log-odds -> 41.6%
+
+Correlated inputs: units and billed amount correlate at r = 0.84.
+Billed amount has no effect in the true rule, but gets mean |SHAP| 0.132 vs 0.531 for units: the model splits credit between them.

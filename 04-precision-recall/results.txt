@@ -1,0 +1,22 @@
+claims 200,000  overpaid rate 0.55%  test claims 100,000  test overpaid 548
+
+                                   Model A     Model B
+ROC AUC                              0.790       0.781
+PR AUC (average precision)           0.030       0.106
+
+Review top 0.5% (500 claims)
+  overpaid found                        32          93
+  precision                           6.4%       18.6%
+  share of all overpaid               5.8%       17.0%
+
+Review top 1.0% (1,000 claims)
+  overpaid found                        57         107
+  precision                           5.7%       10.7%
+  share of all overpaid              10.4%       19.5%
+
+Review top 5.0% (5,000 claims)
+  overpaid found                       171         191
+  precision                           3.4%        3.8%
+  share of all overpaid              31.2%       34.9%
+
+Baseline: picking claims at random gives precision 0.55%
