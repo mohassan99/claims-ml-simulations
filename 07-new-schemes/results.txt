@@ -1,0 +1,9 @@
+claims 100,000  known scheme 1.2%  new scheme 0.4% (unlabeled)
+
+Review capacity: top 2% of test claims (800)
+                                      known scheme    new scheme
+supervised model (audit labels)      390/511 (76%)    0/166 (0%)
+isolation forest (no labels)         222/511 (43%)  76/166 (46%)
+1.5% supervised + 0.5% anomaly       369/511 (72%)  54/166 (33%)
+
+Of the 200 claims added by the anomaly score, 30% belonged to either scheme; the rest were just unusual.

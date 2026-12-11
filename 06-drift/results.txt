@@ -1,0 +1,13 @@
+Model trained on 2025Q1-Q2 claims, never retrained.
+
+period           overpaid    AUC  caught in top 2%  telehealth share  PSI telehealth
+2025Q1-Q2 hold       1.7%  0.854               27%               14%           0.000
+2025Q3               1.5%  0.852               27%               26%           0.090
+2025Q4               2.6%  0.780               21%               34%           0.223
+2026Q1               3.1%  0.768               18%               42%           0.401
+2026Q2               3.6%  0.759               17%               50%           0.636
+
+2026Q2, old model:                         AUC 0.759  caught in top 2% 17%
+2026Q2, retrained on 2025Q4-2026Q1 claims:  AUC 0.916  caught in top 2% 31%
+
+PSI rule of thumb: under 0.10 stable, 0.10-0.25 watch, over 0.25 investigate.
