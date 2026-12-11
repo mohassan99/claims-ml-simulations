@@ -1,0 +1,17 @@
+
+Wrong: LAG without PARTITION BY (previous row of ANY claim)
+   ('C1', 'received', '2026-01-02', None)
+   ('C2', 'received', '2026-01-03', 1.0)
+   ('C3', 'received', '2026-01-05', 2.0)
+   ('C4', 'received', '2026-01-06', 1.0)
+   ('C5', 'received', '2026-01-07', 1.0)
+   ('C5', 'paid', '2026-01-15', 8.0)
+   ('C1', 'paid', '2026-01-20', 5.0)
+   ('C3', 'paid', '2026-02-01', 12.0)
+
+Right: LAG with PARTITION BY claim_id
+   ('C1', '2026-01-02', '2026-01-20', 18)
+   ('C3', '2026-01-05', '2026-02-01', 27)
+   ('C5', '2026-01-07', '2026-01-15', 8)
+
+Average days to pay on the paid rows, wrong version: 8.3   right version: 17.7

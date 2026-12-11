@@ -1,0 +1,9 @@
+Wrong: join on <>       ['C1', 'C2', 'C3', 'C4', 'C5']
+LEFT JOIN ... IS NULL   ['C2', 'C4']
+NOT EXISTS              ['C2', 'C4']
+EXCEPT                  ['C2', 'C4']
+
+The <> join builds 12 received-paid pairs from 5 received rows and 3 paid rows.
+Every received claim pairs with some other claim's payment, so every claim comes back.
+
+After one paid row with a NULL claim_id:  NOT IN -> []   NOT EXISTS -> ['C2', 'C4']

@@ -1,0 +1,19 @@
+claims rows 4, after merge 6
+total paid before 825, after 1,475
+claim_id provider_id  paid   specialty    address
+      C1          P1 100.0  Cardiology  1 Main St
+      C2          P2 250.0 Orthopedics  9 Oak Ave
+      C2          P2 250.0 Orthopedics 22 Pine Rd
+      C3          P2 400.0 Orthopedics  9 Oak Ave
+      C3          P2 400.0 Orthopedics 22 Pine Rd
+      C4          P3  75.0         NaN        NaN
+
+validate='many_to_one' raised MergeError: Merge keys are not unique in right dataset; not a many-to-one merge
+
+indicator=True after de-duplicating providers:
+claim_id provider_id    _merge
+      C1          P1      both
+      C2          P2      both
+      C3          P2      both
+      C4          P3 left_only
+rows 4, total paid 825
