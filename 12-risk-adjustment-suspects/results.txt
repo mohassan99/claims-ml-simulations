@@ -1,0 +1,9 @@
+members 100,000  diabetic 6.6%  coded 4.7%  diabetic but not coded 1.9%
+
+Review 1,000 charts (test half)
+                                    already coded  new condition  not diabetic
+A: coded label, all members                   822            111            67
+B: coded label, uncoded only                    0            408           592
+C: chart-review label, uncoded                  0            478           522
+
+Mean visits in each list: A 4.9, B 3.5, C 3.0  (uncoded diabetics average 2.2)

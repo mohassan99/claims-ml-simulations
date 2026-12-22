@@ -1,0 +1,14 @@
+1) No NULL in paid. One received row has a NULL claim_id.
+  NOT IN                                  ['C2', 'C4']
+  NOT EXISTS                              [None, 'C2', 'C4']
+
+2) Add one paid row with a NULL claim_id.
+  NOT IN                                  []
+  NOT EXISTS                              [None, 'C2', 'C4']
+  NOT IN ... WHERE claim_id IS NOT NULL   ['C2', 'C4']
+
+Why: 'C2' NOT IN ('C1', 'C3', NULL) means C2<>C1 AND C2<>C3 AND C2<>NULL.
+     C2<>NULL is UNKNOWN, so the whole test is UNKNOWN, and WHERE keeps only TRUE rows.
+     SELECT 'C2' <> NULL                   -> None   (None = UNKNOWN)
+     SELECT 'C2' NOT IN ('C1','C3',NULL)   -> None   (None = UNKNOWN)
+     SELECT NULL NOT IN ('C1','C3')        -> None   (None = UNKNOWN)

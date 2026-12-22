@@ -1,0 +1,23 @@
+requests: train 60,000, validation 30,000, test 30,000. Approval rate 80.5%
+  Imaging              share 50%  approval rate 87.4%
+  Outpatient surgery   share 20%  approval rate 80.0%
+  Home health          share 15%  approval rate 73.5%
+  DME                  share 15%  approval rate 65.4%
+
+One threshold for all (chosen on validation so the overall rate is <= 2%)
+service type         threshold  auto-approved  would-deny rate
+Imaging                  0.945            60%             1.7%
+Outpatient surgery       0.945            39%             1.7%
+Home health              0.945            32%             2.5%
+DME                      0.945            21%             4.1%
+All requests                              45%             1.9%
+
+One threshold per service type (each chosen so its own rate is <= 2%)
+service type         threshold  auto-approved  would-deny rate
+Imaging                  0.932            64%             2.0%
+Outpatient surgery       0.952            36%             1.4%
+Home health              0.955            28%             2.3%
+DME                      0.965            12%             1.9%
+All requests                              45%             1.9%
+
+Requests not auto-approved go to a nurse or physician reviewer. The model never denies.

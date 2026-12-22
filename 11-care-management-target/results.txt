@@ -1,0 +1,7 @@
+members 100,000  test 50,000  outreach list = top 2% (1,000 members)
+test-set avoidable admissions next year: 7,845
+
+                                  avoidable adm.  share of all  dialysis/cancer  avg chronic
+Predict next-year cost                       333            4%              97%         1.55
+Predict avoidable admissions               1,234           16%               3%         3.77
+Random 2%                                    171            2%               3%         0.95

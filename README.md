@@ -16,6 +16,10 @@ Small, runnable simulations and code examples behind my LinkedIn posts on machin
 | [08-sql-unpaid-claims](08-sql-unpaid-claims/) | SQL: claims received but never paid, three right ways and a join that looks right |
 | [09-sql-time-to-pay](09-sql-time-to-pay/) | SQL: days to pay with LAG, and what a missing PARTITION BY does |
 | [10-pandas-merge](10-pandas-merge/) | pandas: a merge that duplicates claims, and validate/indicator to catch it |
+| [11-care-management-target](11-care-management-target/) | Care management: predicting cost vs avoidable admissions changes who gets outreach |
+| [12-risk-adjustment-suspects](12-risk-adjustment-suspects/) | Risk adjustment: a suspecting model trained on coded diagnoses finds who sees doctors |
+| [13-prior-auth-auto-approve](13-prior-auth-auto-approve/) | Prior authorization: one auto-approval threshold can hide a high error rate in one service type |
+| [14-sql-not-in-null](14-sql-not-in-null/) | SQL: NOT IN returns nothing when the subquery has a NULL; NOT EXISTS doesn't |
 
 ## Run everything
 
@@ -31,6 +35,10 @@ cd 07-new-schemes && python 07_new_schemes.py && cd ..
 cd 08-sql-unpaid-claims && python 08_unpaid_claims.py && cd ..
 cd 09-sql-time-to-pay && python 09_time_to_pay.py && cd ..
 cd 10-pandas-merge && python 10_pandas_merge.py && cd ..
+cd 11-care-management-target && python 11_care_management_target.py && cd ..
+cd 12-risk-adjustment-suspects && python 12_risk_adjustment_suspects.py && cd ..
+cd 13-prior-auth-auto-approve && python 13_prior_auth_auto_approve.py && cd ..
+cd 14-sql-not-in-null && python 14_not_in_null.py && cd ..
 ```
 
 Each script uses a fixed random seed. AUC = area under the ROC curve (0.5 is a coin flip, 1.0 is a perfect ranking).
