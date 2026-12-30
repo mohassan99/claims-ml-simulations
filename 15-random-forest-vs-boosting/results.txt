@@ -1,0 +1,23 @@
+Test claims: 30,000  Denied: 25.7%
+
+labels     trees  model            AUC  log loss
+correct      100  random forest  0.726     0.507
+correct      100  xgboost        0.743     0.496
+correct      300  random forest  0.730     0.504
+correct      300  xgboost        0.730     0.508
+correct     1000  random forest  0.732     0.503
+correct     1000  xgboost        0.705     0.549
+correct     2000  random forest  0.732     0.503
+correct     2000  xgboost        0.692     0.608
+10% wrong    100  random forest  0.711     0.524
+10% wrong    100  xgboost        0.734     0.512
+10% wrong    300  random forest  0.718     0.522
+10% wrong    300  xgboost        0.711     0.522
+10% wrong   1000  random forest  0.720     0.521
+10% wrong   1000  xgboost        0.673     0.560
+10% wrong   2000  random forest  0.721     0.521
+10% wrong   2000  xgboost        0.655     0.609
+
+XGBoost with early stopping
+correct    stopped at 42 trees, AUC 0.745
+10% wrong  stopped at 47 trees, AUC 0.737

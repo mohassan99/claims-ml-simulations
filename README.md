@@ -20,6 +20,7 @@ Small, runnable simulations and code examples behind my LinkedIn posts on machin
 | [12-risk-adjustment-suspects](12-risk-adjustment-suspects/) | Risk adjustment: a suspecting model trained on coded diagnoses finds who sees doctors |
 | [13-prior-auth-auto-approve](13-prior-auth-auto-approve/) | Prior authorization: one auto-approval threshold can hide a high error rate in one service type |
 | [14-sql-not-in-null](14-sql-not-in-null/) | SQL: NOT IN returns nothing when the subquery has a NULL; NOT EXISTS doesn't |
+| [15-random-forest-vs-boosting](15-random-forest-vs-boosting/) | Random forest vs XGBoost: adding trees steadies one and overfits the other, more so with wrong labels |
 
 ## Run everything
 
@@ -39,6 +40,7 @@ cd 11-care-management-target && python 11_care_management_target.py && cd ..
 cd 12-risk-adjustment-suspects && python 12_risk_adjustment_suspects.py && cd ..
 cd 13-prior-auth-auto-approve && python 13_prior_auth_auto_approve.py && cd ..
 cd 14-sql-not-in-null && python 14_not_in_null.py && cd ..
+cd 15-random-forest-vs-boosting && python 15_random_forest_vs_boosting.py && cd ..
 ```
 
 Each script uses a fixed random seed. AUC = area under the ROC curve (0.5 is a coin flip, 1.0 is a perfect ranking).
